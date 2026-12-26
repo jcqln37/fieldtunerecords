@@ -216,9 +216,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
       y: height - barHeight,
       width: BAR_WIDTH,
       height: barHeight + BAR_WIDTH,
-      rx: BAR_WIDTH / 2,
-      fill: pseudoRandom(i + 999) < 0.3 ? '#34492f' : '#4f6b47'
+      rx: BAR_WIDTH / 2
     });
+    rect.style.fill = pseudoRandom(i + 999) < 0.3 ? 'var(--moss-dark)' : 'var(--moss)';
     rect.style.animationDelay = Math.round((i / barCount) * 700) + 'ms';
     return rect;
   }
