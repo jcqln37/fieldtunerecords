@@ -204,6 +204,18 @@ document.getElementById('y').textContent = new Date().getFullYear();
     var gust = 0.55 + 0.45 * Math.sin(i * 0.11 + 0.8) * Math.cos(i * 0.037);
     return Math.min(1, Math.max(0.06, gust * (0.3 + 0.7 * rnd(i))));
   }
+  function createBar(i, n, h) {
+    var bh = Math.max(8, level(i) * h);
+    var r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', i * PITCH);
+    r.setAttribute('y', h - bh);
+    r.setAttribute('width', WIDTH);
+    r.setAttribute('height', bh + WIDTH);
+    r.setAttribute('rx', WIDTH / 2);
+    r.setAttribute('fill', rnd(i + 999) < 0.3 ? '#34492f' : '#4f6b47');
+    r.style.animationDelay = Math.round((i / n) * 700) + 'ms';
+    return r;
+  }
   function build() {
     var w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
@@ -212,16 +224,7 @@ document.getElementById('y').textContent = new Date().getFullYear();
     svg.setAttribute('width', w);
     svg.setAttribute('height', h);
     for (var i = 0; i < n; i++) {
-      var bh = Math.max(8, level(i) * h);
-      var r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', i * PITCH);
-      r.setAttribute('y', h - bh);
-      r.setAttribute('width', WIDTH);
-      r.setAttribute('height', bh + WIDTH);
-      r.setAttribute('rx', WIDTH / 2);
-      r.setAttribute('fill', rnd(i + 999) < 0.3 ? '#34492f' : '#4f6b47');
-      r.style.animationDelay = Math.round((i / n) * 700) + 'ms';
-      svg.appendChild(r);
+      svg.appendChild(createBar(i, n, h));
     }
     el.textContent = '';
     el.appendChild(svg);
