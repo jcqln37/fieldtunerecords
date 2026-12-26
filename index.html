@@ -55,7 +55,7 @@
     letter-spacing: -0.03em;
   }
   .lead { margin-top: 20px; max-width: 40ch; font-size: 1.0625rem; color: var(--ink-soft); }
-  .cats { margin-top: 14px; font-size: 0.9375rem; }
+  .categories { margin-top: 14px; font-size: 0.9375rem; }
   .field { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; overflow: hidden; pointer-events: none; }
   .field svg { display: block; }
   .field rect {
@@ -121,7 +121,7 @@
   <div class="wrap">
     <h1>Fieldtune Records</h1>
     <p class="lead">Welcome to the official website of Fieldtune Records. We specialize in nature ambience, environmental recordings, and original music loops, designed for use in games, films, VR, and digital media.</p>
-    <p class="cats">Audio: ambience, sound effects, royalty-free music loops</p>
+    <p class="categories">Audio: ambience, sound effects, royalty-free music loops</p>
   </div>
   <div class="field" id="field" aria-hidden="true"></div>
 </header>
@@ -181,66 +181,66 @@
 <footer>
   <div class="wrap">
     <p>Contact: <a href="mailto:info@fieldtunerecords.com">info@fieldtunerecords.com</a></p>
-    <p>© <span id="y">2026</span> Fieldtune Records</p>
+    <p>© <span id="year">2026</span> Fieldtune Records</p>
   </div>
 </footer>
 
 <script>
-document.getElementById('y').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
 // Header: bars standing on the baseline, shaped like gusts of wind.
 // Heights are deterministic (no Math.random) so a resize never reshuffles them.
 (function () {
-  var el = document.getElementById('field');
-  if (!el) return;
-  var NS = 'http://www.w3.org/2000/svg', PITCH = 12, WIDTH = 6, built = false;
+  var barContainer = document.getElementById('field');
+  if (!barContainer) return;
+  var SVG_NS = 'http://www.w3.org/2000/svg', BAR_SPACING = 12, BAR_WIDTH = 6, hasBuilt = false;
 
-  function rnd(i) {
-    var t = (i * 2654435761) >>> 0;
-    t ^= t >>> 15; t = Math.imul(t, 2246822519) >>> 0; t ^= t >>> 13;
-    return (t >>> 0) / 4294967296;
+  function pseudoRandom(i) {
+    var hash = (i * 2654435761) >>> 0;
+    hash ^= hash >>> 15; hash = Math.imul(hash, 2246822519) >>> 0; hash ^= hash >>> 13;
+    return (hash >>> 0) / 4294967296;
   }
-  function level(i) {
+  function barHeightRatio(i) {
     var gust = 0.55 + 0.45 * Math.sin(i * 0.11 + 0.8) * Math.cos(i * 0.037);
-    return Math.min(1, Math.max(0.06, gust * (0.3 + 0.7 * rnd(i))));
+    return Math.min(1, Math.max(0.06, gust * (0.3 + 0.7 * pseudoRandom(i))));
   }
   function createSvgElement(tag, attrs) {
-    var node = document.createElementNS(NS, tag);
+    var node = document.createElementNS(SVG_NS, tag);
     for (var name in attrs) node.setAttribute(name, attrs[name]);
     return node;
   }
-  function createBar(i, n, h) {
-    var bh = Math.max(8, level(i) * h);
-    var r = createSvgElement('rect', {
-      x: i * PITCH,
-      y: h - bh,
-      width: WIDTH,
-      height: bh + WIDTH,
-      rx: WIDTH / 2,
-      fill: rnd(i + 999) < 0.3 ? '#34492f' : '#4f6b47'
+  function createBar(i, barCount, height) {
+    var barHeight = Math.max(8, barHeightRatio(i) * height);
+    var rect = createSvgElement('rect', {
+      x: i * BAR_SPACING,
+      y: height - barHeight,
+      width: BAR_WIDTH,
+      height: barHeight + BAR_WIDTH,
+      rx: BAR_WIDTH / 2,
+      fill: pseudoRandom(i + 999) < 0.3 ? '#34492f' : '#4f6b47'
     });
-    r.style.animationDelay = Math.round((i / n) * 700) + 'ms';
-    return r;
+    rect.style.animationDelay = Math.round((i / barCount) * 700) + 'ms';
+    return rect;
   }
-  function build() {
-    var w = el.clientWidth, h = el.clientHeight;
-    if (!w || !h) return;
-    var n = Math.ceil(w / PITCH) + 1;
-    var svg = createSvgElement('svg', { width: w, height: h });
-    for (var i = 0; i < n; i++) {
-      svg.appendChild(createBar(i, n, h));
+  function drawBars() {
+    var width = barContainer.clientWidth, height = barContainer.clientHeight;
+    if (!width || !height) return;
+    var barCount = Math.ceil(width / BAR_SPACING) + 1;
+    var svg = createSvgElement('svg', { width: width, height: height });
+    for (var i = 0; i < barCount; i++) {
+      svg.appendChild(createBar(i, barCount, height));
     }
-    el.textContent = '';
-    el.appendChild(svg);
-    if (built) el.classList.add('static');
-    built = true;
+    barContainer.textContent = '';
+    barContainer.appendChild(svg);
+    if (hasBuilt) barContainer.classList.add('static');
+    hasBuilt = true;
   }
 
-  build();
-  var timer;
+  drawBars();
+  var resizeTimer;
   window.addEventListener('resize', function () {
-    clearTimeout(timer);
-    timer = setTimeout(build, 150);
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawBars, 150);
   });
 })();
 </script>
