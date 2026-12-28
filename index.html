@@ -102,6 +102,7 @@
   footer { padding: 32px 0 40px; border-top: var(--rule) solid var(--line); font-size: 0.875rem; color: var(--ink-soft); }
   footer p + p { margin-top: 4px; }
   footer a { color: var(--moss-dark); }
+  .kofi { margin: 12px 0; }
 
   @media (max-width: 420px) {
     header { padding: 48px 0 116px; }
@@ -181,7 +182,10 @@
 <footer>
   <div class="wrap">
     <p>Contact: <a href="mailto:info@fieldtunerecords.com">info@fieldtunerecords.com</a></p>
-    <p><a href="https://ko-fi.com/fieldtunerecords" target="_blank" rel="noopener">Support on Ko-fi</a></p>
+    <div class="kofi">
+      <script type="text/javascript" src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
+      <script type="text/javascript">kofiwidget2.init('Support on Ko-fi', '#72a4f2', 'J1M52DAUVN');kofiwidget2.draw();</script>
+    </div>
     <p>© <span id="year">2026</span> Fieldtune Records</p>
   </div>
 </footer>
