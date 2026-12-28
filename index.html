@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fieldtune Records — Nature Ambience & Field Recordings</title>
+<title>Fieldtune Records — Nature Ambience &amp; Field Recordings</title>
 <meta name="description" content="Fieldtune Records offers nature ambience, environmental recordings, and original music loops for games, films, VR, and digital media.">
 <link rel="canonical" href="https://www.fieldtunerecords.com/">
 <meta property="og:title" content="Fieldtune Records">
@@ -16,7 +16,6 @@
 <style>
   :root {
     --bg: #f4f1ea;
-    --bg-alt: #ebe6db;
     --ink: #22281f;
     --ink-soft: #4a5244;
     --moss: #4f6b47;
@@ -200,6 +199,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
   var barContainer = document.getElementById('field');
   if (!barContainer) return;
   var SVG_NS = 'http://www.w3.org/2000/svg', BAR_SPACING = 12, BAR_WIDTH = 6, hasBuilt = false;
+  var MIN_BAR_HEIGHT = 8, DARK_BAR_SHARE = 0.3, COLOR_SEED_OFFSET = 999;
+  var STAGGER_MS = 700, RESIZE_DELAY_MS = 150;
 
   function pseudoRandom(i) {
     var hash = (i * 2654435761) >>> 0;
@@ -216,16 +217,16 @@ document.getElementById('year').textContent = new Date().getFullYear();
     return node;
   }
   function createBar(i, barCount, height) {
-    var barHeight = Math.max(8, barHeightRatio(i) * height);
+    var barHeight = Math.max(MIN_BAR_HEIGHT, barHeightRatio(i) * height);
     var rect = createSvgElement('rect', {
       x: i * BAR_SPACING,
       y: height - barHeight,
       width: BAR_WIDTH,
       height: barHeight + BAR_WIDTH,
-      rx: BAR_WIDTH / 2,
-      fill: pseudoRandom(i + 999) < 0.3 ? '#34492f' : '#4f6b47'
+      rx: BAR_WIDTH / 2
     });
-    rect.style.animationDelay = Math.round((i / barCount) * 700) + 'ms';
+    rect.style.fill = pseudoRandom(i + COLOR_SEED_OFFSET) < DARK_BAR_SHARE ? 'var(--moss-dark)' : 'var(--moss)';
+    rect.style.animationDelay = Math.round((i / barCount) * STAGGER_MS) + 'ms';
     return rect;
   }
   function drawBars() {
@@ -246,7 +247,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   var resizeTimer;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(drawBars, 150);
+    resizeTimer = setTimeout(drawBars, RESIZE_DELAY_MS);
   });
 })();
 </script>
