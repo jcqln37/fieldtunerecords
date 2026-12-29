@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://www.fieldtunerecords.com/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.fieldtunerecords.com/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.fieldtunerecords.com/ja/"/></url>
-  <url><loc>https://www.fieldtunerecords.com/ja/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.fieldtunerecords.com/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.fieldtunerecords.com/ja/"/></url>
+  <url><loc>https://www.fieldtunerecords.com/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.fieldtunerecords.com/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.fieldtunerecords.com/ja/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.fieldtunerecords.com/zh/"/></url>
+  <url><loc>https://www.fieldtunerecords.com/ja/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.fieldtunerecords.com/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.fieldtunerecords.com/ja/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.fieldtunerecords.com/zh/"/></url>
+  <url><loc>https://www.fieldtunerecords.com/zh/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.fieldtunerecords.com/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.fieldtunerecords.com/ja/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.fieldtunerecords.com/zh/"/></url>
 </urlset>
