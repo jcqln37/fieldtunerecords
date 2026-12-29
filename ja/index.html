@@ -76,8 +76,17 @@
   .nav b { font-weight: 600; }
   .nav a { display: inline-block; padding: 4px 0; margin-left: 24px; text-decoration: none; }
   .nav { padding-right: 148px; }
-  .nav a.lang { position: absolute; top: 24px; right: 24px; margin: 0; padding: 2px 12px; font-size: 0.75rem; border: 1px solid var(--moss-dark); border-radius: 99px; background: rgba(255,255,255,.75); font-weight: 600; }
-  .nav a.lang:hover { background: var(--moss-dark); color: #fff; }
+  .nav { z-index: 2; }
+  .lang { position: absolute; top: 22px; right: 24px; font-size: 0.75rem; }
+  .lang summary { display: flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; list-style: none; font-weight: 600; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:focus-visible { outline: 3px solid var(--moss-dark); outline-offset: 3px; }
+  .lang svg { width: 14px; height: 14px; fill: none; stroke: var(--moss); stroke-width: 1.8; }
+  .lang ul { position: absolute; right: 0; top: calc(100% + 4px); min-width: 100%; width: max-content; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 14px 30px -18px rgba(10,50,35,.5); }
+  .lang li + li { border-top: 1px solid var(--line); }
+  .nav .lang a { display: block; margin: 0; padding: 8px 20px 8px 30px; position: relative; }
+  .lang a:hover { background: var(--chip); }
+  .lang a[aria-current]::before { content: "✓" / ""; position: absolute; left: 10px; color: var(--moss); font-weight: 700; }
   .hero { position: relative; margin: auto; width: 100%; max-width: 1040px; padding: 40px 24px 300px; text-align: center; }
   h1 { font-size: clamp(3.5rem, 13vw, 8rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.035em; }
   h1 i { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
@@ -129,8 +138,8 @@
   @media (max-width: 720px) {
     header { min-height: 820px; }
     .nav { padding: 18px 24px; }
-    .nav span { flex-basis: 100%; }
-    .nav a.lang { top: 17px; }
+    .nav > span { flex-basis: 100%; }
+    .lang { top: 16px; }
     .nav a { margin: 0 16px 0 0; }
     .links { grid-template-columns: 1fr; }
     .info { display: block; }
@@ -163,7 +172,13 @@
   <nav class="nav">
     <b>Fieldtune Records</b>
     <span><a href="#shop">ショップ</a><a href="#merch">グッズ</a><a href="#listen">試聴</a><a href="#licensing">ライセンス</a></span>
-    <a class="lang" href="../" lang="en" hreflang="en">English</a>
+    <details class="lang">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>日本語<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+      <ul>
+        <li><a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a></li>
+        <li><a href="../" lang="en" hreflang="en">English</a></li>
+      </ul>
+    </details>
   </nav>
   <div class="hero">
     <h1><i>Fieldtune</i><br>Records</h1>
@@ -242,6 +257,12 @@
   </div>
 </footer>
 
+<script>
+// Close the language menu on an outside click or Escape
+var lang = document.querySelector('.lang');
+document.addEventListener('click', function (e) { if (!lang.contains(e.target)) lang.open = false; });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lang.open = false; });
+</script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
