@@ -137,7 +137,8 @@
   @media (prefers-reduced-motion: reduce) {
     .links a { transition: none; }
   }
-  :root { --serif: "Cormorant Garamond", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+  :root { --font: "Meiryo", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; --serif: var(--font); }
+  h1 { font-family: "Inter", system-ui, sans-serif; }
   h1 i { font-family: "Cormorant Garamond", Georgia, serif; }
   h2 { font-size: 1.75rem; }
   body { line-break: strict; }
